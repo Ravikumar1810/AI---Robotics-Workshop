@@ -1,1 +1,15 @@
 @import "tailwindcss";
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Base body styles */
+body {
+  margin: 0;
+  min-width: 320px;
+  background-color: #fffdf7;
+  color: #1f2937;
+  font-family: Inter, system-ui, sans-serif;
+}
