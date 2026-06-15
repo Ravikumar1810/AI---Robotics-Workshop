@@ -12,5 +12,12 @@ app.use(cors());
 app.use(express.json());
 
 app.use("/api/enquiry", enquiryRoutes);
+app.get("/", (_req, res) => {
+  res.status(200).json({
+    success: true,
+    message: "AI & Robotics Workshop API is running ",
+    status: "healthy",
+  });
+});
 
 export default app;
