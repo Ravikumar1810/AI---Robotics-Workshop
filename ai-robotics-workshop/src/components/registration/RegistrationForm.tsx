@@ -56,25 +56,29 @@ const RegistrationForm = () => {
 
     if (!validate()) return;
 
-    try {
-      setLoading(true);
+      try {
+    setLoading(true);
 
-      const response = await submitEnquiry(formData);
+    const response = await submitEnquiry(formData);
 
-      alert(response.message);
+    alert(response.message);
 
-      setFormData({
-        name: "",
-        email: "",
-        phone: "",
-      });
+    setFormData({
+      name: "",
+      email: "",
+      phone: "",
+    });
 
-      setErrors({});
-    } catch {
-      alert("Something went wrong. Please try again.");
-    } finally {
-      setLoading(false);
+    setErrors({});
+  } catch (error) {
+    if (error instanceof Error) {
+      alert(error.message);
+    } else {
+      alert("Something went wrong.");
     }
+  } finally {
+    setLoading(false);
+  }
   };
 
   return (
