@@ -1,11 +1,12 @@
 import { motion } from "framer-motion";
 import { ArrowRight, Calendar, Laptop, Users } from "lucide-react";
 import { workshop } from "../../data/workshop";
+import workshopImage from "../../assets/workshop.png";
 
 const Hero = () => {
   return (
     <section className="bg-[#FFFDF7]">
-      <div className="mx-auto flex min-h-[80vh] max-w-7xl flex-col items-center justify-between gap-12 px-6 py-16 lg:flex-row lg:px-12">
+      <div className="mx-auto flex min-h-[75vh] max-w-7xl flex-col items-center justify-between gap-12 px-6 py-16 lg:flex-row lg:px-12">
         {/* Left Content */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -73,17 +74,22 @@ const Hero = () => {
           </div>
         </motion.div>
 
-        {/* Right Side */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.7 }}
-          className="flex flex-1 justify-center"
-        >
-          <div className="flex h-80 w-80 items-center justify-center rounded-full bg-gradient-to-br from-orange-100 to-teal-100 text-8xl shadow-xl md:h-96 md:w-96">
-            🤖
-          </div>
-        </motion.div>
+            {/* Right Side */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.7 }}
+              className="flex flex-1 justify-center"
+            >
+              <div className="overflow-hidden rounded-3xl bg-white p-3 shadow-2xl ring-1 ring-orange-100">
+                <img
+                  src={workshopImage}
+                  alt="AI & Robotics Summer Workshop"
+                  className="h-[320px] w-full max-w-[520px] rounded-2xl object-cover md:h-[420px]"
+                  draggable={false}
+                />
+              </div>
+            </motion.div>
       </div>
     </section>
   );
