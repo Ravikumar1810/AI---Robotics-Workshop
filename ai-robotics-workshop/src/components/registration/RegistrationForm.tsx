@@ -22,6 +22,8 @@ const RegistrationForm = () => {
   >({});
 
   const [loading, setLoading] = useState(false);
+  const [successMessage, setSuccessMessage] = useState("");
+  const [errorMessage, setErrorMessage] = useState("");
 
   const validate = () => {
     const newErrors: Partial<EnquiryFormData> = {};
@@ -55,13 +57,15 @@ const RegistrationForm = () => {
     e.preventDefault();
 
     if (!validate()) return;
+    setSuccessMessage("");
+    setErrorMessage("");
 
-      try {
+        try {
     setLoading(true);
 
     const response = await submitEnquiry(formData);
 
-    alert(response.message);
+    setSuccessMessage(response.message);
 
     setFormData({
       name: "",
@@ -72,9 +76,9 @@ const RegistrationForm = () => {
     setErrors({});
   } catch (error) {
     if (error instanceof Error) {
-      alert(error.message);
+      setErrorMessage(error.message);
     } else {
-      alert("Something went wrong.");
+      setErrorMessage("Something went wrong. Please try again.");
     }
   } finally {
     setLoading(false);
@@ -99,6 +103,17 @@ const RegistrationForm = () => {
             Robotics Summer Workshop and unlock hands-on learning
             with expert guidance.
           </p>
+          <div className="mt-6 rounded-2xl bg-orange-50 p-5">
+            <div className="flex items-center justify-between border-b border-orange-200 pb-3">
+              <span className="font-medium text-slate-700">Workshop Fee</span>
+              <span className="font-bold text-orange-600">₹2,999</span>
+            </div>
+
+            <div className="mt-3 flex items-center justify-between">
+              <span className="font-medium text-slate-700">Starts On</span>
+              <span className="font-bold text-teal-700">15 July 2026</span>
+            </div>
+          </div>
 
           <div className="mt-10 space-y-5">
             <div className="flex items-center gap-3">
@@ -132,6 +147,17 @@ const RegistrationForm = () => {
           <p className="mt-2 text-slate-600">
             Fill in your details and we'll get in touch.
           </p>
+          {successMessage && (
+              <div className="mb-5 rounded-xl border border-green-200 bg-green-50 px-4 py-3 text-sm font-medium text-green-700">
+                 {successMessage}
+              </div>
+            )}
+
+            {errorMessage && (
+              <div className="mb-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-700">
+                 {errorMessage}
+              </div>
+            )}
 
           <form
             onSubmit={handleSubmit}
