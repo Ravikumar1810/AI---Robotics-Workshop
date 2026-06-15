@@ -3,10 +3,12 @@ import type {
   EnquiryResponse,
 } from "../types/enquiry";
 
+const API_BASE_URL = "http://localhost:5000";
+
 export async function submitEnquiry(
   data: EnquiryFormData
 ): Promise<EnquiryResponse> {
-  const response = await fetch("http://localhost:5000/api/enquiry", {
+  const response = await fetch(`${API_BASE_URL}/api/enquiry`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -14,5 +16,11 @@ export async function submitEnquiry(
     body: JSON.stringify(data),
   });
 
-  return response.json();
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(result.message || "Failed to submit enquiry.");
+  }
+
+  return result;
 }
