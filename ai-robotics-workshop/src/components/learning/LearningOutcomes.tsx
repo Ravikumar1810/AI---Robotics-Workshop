@@ -3,7 +3,7 @@ import { learningOutcomes } from "../../data/learning";
 
 const LearningOutcomes = () => {
   return (
-    <section className="bg-[#FFFDF7] py-20">
+    <section id="learning-outcomes" className="bg-[#FFFDF7] py-20">
       <div className="mx-auto max-w-7xl px-6 lg:px-12">
         <div className="text-center">
           <p className="font-semibold uppercase tracking-[0.3em] text-orange-500">

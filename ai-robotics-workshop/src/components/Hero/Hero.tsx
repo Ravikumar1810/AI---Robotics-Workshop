@@ -5,7 +5,7 @@ import { workshop } from "../../data/workshop";
 const Hero = () => {
   return (
     <section className="bg-[#FFFDF7]">
-      <div className="mx-auto flex min-h-[90vh] max-w-7xl flex-col items-center justify-between gap-12 px-6 py-16 lg:flex-row lg:px-12">
+      <div className="mx-auto flex min-h-[80vh] max-w-7xl flex-col items-center justify-between gap-12 px-6 py-16 lg:flex-row lg:px-12">
         {/* Left Content */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -14,7 +14,7 @@ const Hero = () => {
           className="flex-1"
         >
           <span className="rounded-full bg-orange-100 px-4 py-2 text-sm font-semibold text-orange-600">
-            🚀 Summer 2026 Enrollment Open
+             Summer 2026 Enrollment Open
           </span>
 
           <h1 className="mt-6 text-4xl font-extrabold leading-tight text-teal-700 md:text-5xl lg:text-6xl">
@@ -28,17 +28,34 @@ const Hero = () => {
           </p>
 
           <div className="mt-8 flex flex-wrap gap-4">
-            <button className="rounded-xl bg-orange-500 px-6 py-3 font-semibold text-white transition hover:bg-orange-600">
-              Enroll Now
-            </button>
+            <button
+                onClick={() =>
+                  document
+                    .getElementById("register")
+                    ?.scrollIntoView({ behavior: "smooth" })
+                }
+                className="rounded-xl bg-orange-500 px-6 py-3 font-semibold text-white transition hover:scale-105 hover:bg-orange-600"
+              >
+                Enroll Now
+              </button>
 
-            <button className="flex items-center gap-2 rounded-xl border border-teal-700 px-6 py-3 font-semibold text-teal-700 transition hover:bg-teal-50">
-              View Curriculum
+            <button
+                  onClick={() =>
+                    document
+                      .getElementById("learning-outcomes")
+                      ?.scrollIntoView({ behavior: "smooth" })
+                  }
+                  className="flex items-center gap-2 rounded-xl border border-teal-700 px-6 py-3 font-semibold text-teal-700 transition hover:bg-teal-50 hover:scale-105"
+                >
               <ArrowRight size={18} />
             </button>
           </div>
 
-          <div className="mt-10 flex flex-wrap gap-6 text-sm text-slate-700">
+          <div className="mt-10 flex flex-wrap gap-6 text-sm font-medium text-slate-700">
+            <div className="flex items-center gap-2">
+                <span>🏆</span>
+                <span>Certificate Included</span>
+              </div>
             <div className="flex items-center gap-2">
               <Users size={18} />
               <span>{workshop.ageGroup}</span>
