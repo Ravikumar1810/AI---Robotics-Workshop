@@ -26,10 +26,10 @@ const Footer = () => {
             <h4 className="text-lg font-semibold">Workshop Info</h4>
 
             <ul className="mt-4 space-y-2 text-teal-100">
-              <li>👦 Age: 8–14 Years</li>
-              <li>📅 Duration: 4 Weeks</li>
-              <li>💻 Mode: Online</li>
-              <li>💰 Fee: ₹2,999</li>
+              <li> Age: 8–14 Years</li>
+              <li> Duration: 4 Weeks</li>
+              <li> Mode: Online</li>
+              <li> Fee: ₹2,999</li>
             </ul>
           </div>
 
